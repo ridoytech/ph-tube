@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PH Tube Navbar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+    <link rel="shortcut icon" href="assets/Icon.png" type="image/x-icon">
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+
+<body class="bg-gray-50">
+
+
+    <header class="bg-white pt-6 md:pt-10 mx-auto">
+        <div class="max-w-7xl mx-auto border-b-2 border-gray-200 pb-5 px-4 md:px-0">
+            <div class="flex items-center justify-between md:justify-between flex-wrap gap-y-4">
+
+                <div class="flex items-center order-1">
+                    <img src="assets/Logo.png" alt="Logo" class="h-8 md:h-10">
+                </div>
+
+                <div class="w-full md:w-auto flex justify-center order-3 md:order-2">
+
+                    <div class="relative w-full md:w-80">
+                
+                        <input 
+                        id="search-input"
+                        type="text"
+                        placeholder="Search videos..."
+                        class="w-full border border-gray-300 rounded-lg py-2 pl-10 pr-4 focus:outline-none focus:ring-2 focus:ring-[#FF1F3D] focus:border-transparent"/>
+                
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                        class="absolute left-3 top-2.5 h-5 w-5 text-gray-400"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor">
+                
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M21 21l-4.35-4.35M16 10a6 6 0 11-12 0 6 6 0 0112 0z"/>
+                
+                        </svg>
+                
+                    </div>
+                
+                </div>
+
+
+
+                <div class="flex justify-end order-2 md:order-3">
+                    <button
+                        class="bg-[#FF1F3D ] hover:bg-[#e61b37] text-white font-semibold py-2 px-6 rounded-lg shadow-md transition-all duration-300 text-sm md:text-base">
+                        Blog
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <nav class="max-w-7xl mx-auto py-8 px-4 md:px-0">
+        <div id="category-container"
+            class="flex items-center justify-center gap-4 overflow-x-auto no-scrollbar whitespace-nowrap">
+
+            <button id="btn-all" onclick="loadVideos()"
+                class="border-2 bg-[#FF1F3D] text-white px-6 py-2 rounded-lg font-medium">
+                All
+            </button>
+
+        </div>
+    </nav>
+
+
+    <section id="video-container">
+
+        <div class="col-span-full flex flex-col justify-center items-center text-center mt-32">
+            <img src="assets/Icon.png" class="w-56" alt="">
+            <h2 class="mt-4">Oops!! Sorry, There is no content here</h2>
+        </div>
+    </section>
+
+
+
+
+    <div id="video-modal" class="fixed inset-0 hidden items-center justify-center bg-black/70 z-50">
+
+        <div class="relative w-[90%] max-w-3xl h-[420px] rounded-xl overflow-hidden">
+
+            <img id="modal-img" class="absolute inset-0 w-full h-full object-cover" />
+
+            <div class="absolute inset-0 bg-black/60 pointer-events-none"></div>
+
+            <div class="relative z-10 p-8 text-white flex flex-col justify-end h-full">
+
+                <h2 id="modal-title" class="text-2xl font-bold mb-2"></h2>
+
+                <div class="flex items-center mb-2">
+                    <p id="modal-author"></p>
+                    <span id="modal-verified"></span>
+                </div>
+
+                <p id="modal-description" class="text-sm text-gray-200"></p>
+
+            </div>
+
+            <button onclick="closeModal()" class="absolute top-4 right-4 bg-red-500 text-white px-3 py-1 rounded z-20">
+                X
+            </button>
+
+        </div>
+
+    </div>
+
+
+</body>
+
+
+<script src="script/index.js"></script>
+
+</html>
